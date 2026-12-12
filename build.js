@@ -132,31 +132,63 @@ ${links}
         /^[a-z0-9-]+$/.test(a.icon),
     );
     const md = read(l + "/" + a.file).replaceAll("\r\n", "\n");
-    assert(md.includes(a.id) && a.status[l] && categories[a.category][l]);
-    const title = md.split("\n")[0].slice(2);
-    const desc = md.match(/^## [^\n]+\n\s*([^\n]+)/m)?.[1];
-    assert(
-      desc && !desc.startsWith("#"),
-      "First section needs a plain-text summary: " + a.file,
-    );
-    const meta = `<div class="meta"><b>${a.id}</b><span>${categories[a.category][l]}</span><em>${icon("circle-check")}${escapeHtml(a.status[l])}</em></div>`;
+    assert(categories[a.category][l]);
+    const meta = `<div class="meta"><b>${a.id}</b><span>${categories[a.category][l]}</span></div>`;
     const toc = [];
-    const body = marked
-      .parse(md.slice(md.indexOf("## ")), {
-        walkTokens(token) {
-          assert(
-            !["html", "image"].includes(token.type),
-            "Raw HTML and embedded images are disabled in articles",
-          );
-          if (token.type === "link") {
-            const u = new URL(token.href);
-            assert(
-              u.protocol === "https:" && !u.username && !u.password,
-              "Expected HTTPS source without credentials",
-            );
-          }
-        },
-      })
+    const tokens = marked.lexer(md);
+    marked.walkTokens(tokens, (token) => {
+      assert(
+        !["table", "hr", "blockquote"].includes(token.type),
+        "Unexpected article content",
+      );
+      if (token.type === "code")
+        assert(/^\w+$/.test(token.lang || ""), "Specify a code language");
+      assert(
+        !["html", "image"].includes(token.type),
+        "Raw HTML and embedded images are disabled in articles",
+      );
+      if (token.type === "link") {
+        const u = new URL(token.href);
+        assert(
+          u.protocol === "https:" && !u.username && !u.password,
+          "Expected HTTPS source without credentials",
+        );
+      }
+    });
+    const blocks = tokens.filter((t) => t.type !== "space");
+    const [heading, problem, intro, solution, steps, source] = blocks;
+    const labels =
+      l === "RU" ? ["Проблема", "Решение"] : ["Problem", "Solution"];
+    const plain = (t) => t.tokens.length === 1 && t.tokens[0].type === "text";
+    assert(
+      (blocks.length === 5 ||
+        (blocks.length === 6 &&
+          source.type === "paragraph" &&
+          source.tokens.length === 1 &&
+          source.tokens[0].type === "link")) &&
+        heading.depth === 1 &&
+        plain(heading) &&
+        problem.depth === 2 &&
+        problem.text === labels[0] &&
+        intro.type === "paragraph" &&
+        plain(intro) &&
+        Array.from(
+          new Intl.Segmenter(l, { granularity: "sentence" }).segment(
+            intro.text,
+          ),
+        ).length <= 3 &&
+        solution.depth === 2 &&
+        solution.text === labels[1] &&
+        steps.type === "list" &&
+        steps.ordered &&
+        steps.start === 1 &&
+        !/\b(?:PASS|PENDING)\b/.test(md),
+      "Follow the editorial template: " + a.file,
+    );
+    const title = heading.text;
+    const desc = intro.text;
+    const content = marked
+      .parser(tokens.slice(1))
       .replace(/<h2>(.*?)<\/h2>/g, (_, s) => {
         const anchor = "s" + toc.length;
         toc.push(`<a href="#${anchor}">${s}</a>`);
@@ -168,9 +200,8 @@ ${links}
           `<section><div>${lang}<button data-done="${t.done}" data-manual="${t.manual}">${icon("copy")}<span>${t.copy}</span></button></div><pre><code>${code.trimEnd()}</code></pre></section>`,
       );
     render(
-      `<article><a class="back" href="${page(l)}">${icon("arrow-left")}${t.home}</a>${meta}<h1>${escapeHtml(title)}</h1>
- <div class="dates">${t.published} · ${a.published || "—"} &nbsp; ${t.updated} · ${a.updated}</div>
- <div class="reading"><div>${body}</div><aside><strong>${t.contents}</strong>${toc.join("")}<a class="source" href="${a.published ? repo + "/blob/main/" + l + "/" + a.file : repo}">${t.source}${icon("arrow-up-right")}</a></aside></div></article>`,
+      `<article><a class="back" href="${page(l)}">${icon("arrow-left")}${t.home}</a><h1>${escapeHtml(title)}</h1>
+ <div class="reading"><div>${content}</div><aside><strong>${t.contents}</strong>${toc.join("")}<a class="source" href="${a.published ? repo + "/blob/main/" + l + "/" + a.file : repo}">${t.source}${icon("arrow-up-right")}</a></aside></div></article>`,
       a.id,
       title,
       desc,

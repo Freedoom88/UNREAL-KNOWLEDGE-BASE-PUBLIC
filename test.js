@@ -100,7 +100,7 @@ try {
       for (const q of [
         "ctrl+v",
         "windows",
-        lang === "RU" ? "активной" : "active",
+        lang === "RU" ? "скопированный" : "copied",
       ]) {
         await p.fill("input", q);
         assert(await p.isVisible(".card"));
@@ -112,8 +112,19 @@ try {
       await p.click("#empty button");
       await p.locator('.card[href*="UNREAL-KB-0001"]').click();
       await capture(lang + width + "-article");
-      assert.equal(await p.locator('td:text-is("PASS")').count(), 1);
-      assert.equal(await p.locator('td:text-is("PENDING")').count(), 3);
+      assert.equal(await p.locator(".reading ol > li").count(), 4);
+      assert(await p.isVisible("ol section button"));
+      assert.deepEqual(
+        await p.locator("article h2").allTextContents(),
+        lang === "RU" ? ["Проблема", "Решение"] : ["Problem", "Solution"],
+      );
+      assert.equal(
+        await p
+          .locator("article details,article table,article .dates,article .meta")
+          .count(),
+        0,
+      );
+      assert.doesNotMatch(await p.innerText("article"), /PASS|PENDING|Xiaomi/);
       for (const block of await p.locator("section").all()) {
         await block.locator("button").click();
         await block

@@ -4,7 +4,7 @@
 
 [Русский](README_RU.md) · [Changelog](CHANGELOG.md) · [Licenses](LICENSE)
 
-Free technical solutions, research and tools. Each article distinguishes observed results from pending checks.
+Short step-by-step guides in English and Russian.
 
 Search runs in the browser without registration or external services. Press /, search for PSReadLine and open the article. Switch EN/RU to read the same article in the other language. To check a copied command, paste it into a text editor.
 
@@ -12,7 +12,7 @@ Search runs in the browser without registration or external services. Press /, s
 
 ## Catalog
 
-[UNREAL-KB-0001 · Restore Ctrl+V in Windows PowerShell with a Russian keyboard layout](EN/KB-0001-PSReadLine-Ctrl-V.md) · Verified in one laptop session. Persistence pending.
+[Ctrl+V won’t paste in Windows PowerShell with a Russian keyboard layout](EN/KB-0001-PSReadLine-Ctrl-V.md)
 
 ## Local review
 
@@ -28,9 +28,11 @@ Open http://127.0.0.1:3000/ locally. Run `npm test` separately. It rebuilds and 
 
 ## Add an article
 
-1. Allocate a unique UNREAL-KB-NNNN. Copy [EN](TEMPLATES/EN.md) and [RU](TEMPLATES/RU.md) into their language directories under the same filename. Follow the first article for date and translation links.
-2. Use a plain text H1 title, a short plain text paragraph under the first H2, and fenced code with a language. Keep commands, evidence, limitations and section order aligned. Include rollback and primary sources.
-3. Add one entry to [catalog.js](catalog.js) with filename, ID, category, tags, Lucide icon, localized status and ISO dates. Keep published null until release. Add translations for new categories and languages in the same file.
+Follow the [mandatory editorial standard](EDITORIAL.md#mandatory-editorial-standard) for every guide.
+
+1. Allocate a unique UNREAL-KB-NNNN. Copy [EN](TEMPLATES/EN.md) and [RU](TEMPLATES/RU.md) into their language directories under the same filename. Use the same ID in both translations.
+2. Preserve the title. Use only Problem (1–3 sentences) and Solution (verified numbered steps). Include commands and limits within the steps.
+3. Add one entry to [catalog.js](catalog.js) with filename, ID, category, tags, Lucide icon, and ISO dates. Keep published null until release. Add translations for new categories and languages in the same file.
 4. Review trusted Markdown and metadata as code. Use HTTPS source links. Raw HTML and embedded images fail the build. Run the tests, check both pages and links, update the changelog and open one PR against main.
 
 ## Integration

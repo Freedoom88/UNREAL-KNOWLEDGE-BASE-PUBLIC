@@ -558,3 +558,15 @@ td {
     column-gap: 13px;
   }
 }
+
+.reading ol {
+  padding-inline-start: 1.6em;
+}
+.reading li::marker {
+  color: var(--cyan);
+  font-weight: 700;
+}
+.reading pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

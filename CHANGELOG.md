@@ -1,5 +1,10 @@
 # Changelog / История изменений
 
+## Unreleased · В разработке
+
+- Both languages now use one short guide for GitHub and the website with inline commands and limits.
+- На GitHub и сайте используются одинаковые краткие инструкции с командами и ограничениями внутри шагов.
+
 ## 0.1.0 · 2026-12-12
 
 ### English

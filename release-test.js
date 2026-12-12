@@ -93,6 +93,16 @@ try {
   build({}, /Raw HTML/);
   write(article, original + "\n[unsafe](javascript:alert)\n");
   build({}, /HTTPS source/);
+  for (const invalid of [
+    original.replace("## Solution", "## Notes"),
+    original.replace("1. Go", "- Go"),
+    original.replace("## Problem", "## Problem\n\nOne. Two. Three. Four."),
+    original + "\n## Research\n",
+    original + "\n   PENDING\n",
+  ]) {
+    write(article, invalid);
+    build({}, /editorial template/);
+  }
   write(article, original);
   write("dist/extra.txt", "unexpected");
   build({}, /Unexpected files/);

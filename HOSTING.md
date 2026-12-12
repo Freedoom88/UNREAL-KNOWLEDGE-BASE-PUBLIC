@@ -9,7 +9,7 @@ Alternatively extract the ZIP and open index.html or RU.html. If local files or 
 1. Press / and search for PSReadLine. Expect UNREAL-KB-0001. Select Research to see the empty state, then reset filters.
 2. Open the article and switch language. Confirm the ID stays the same. Test contents links and return to the catalog.
 3. Copy into a text editor. Check Cyrillic м and line breaks in longer snippets. UI testing requires no command execution.
-4. Check phone layout, source links, one PASS and three PENDING results. Report browser, language, steps and expected behavior.
+4. Check phone layout, source links, the problem paragraph and numbered steps. Report browser, language, steps and expected behavior.
 
 ## Free options after approval
 

@@ -1,27 +1,11 @@
-# Title
-
-**UNREAL-KB-NNNN** · YYYY-MM-DD
+# Existing article title
 
 ## Problem
 
-## Symptoms
+Describe the visible problem in one to three sentences.
 
-## Test environment
+## Solution
 
-## Diagnostics
-
-## Confirmed findings
-
-## Session workaround
-
-## Persistent configuration
-
-## Rollback
-
-## Test results
-
-## Limitations
-
-## Sources
-
-## Revision history
+1. Explain what to open, where to click and which permissions are needed.
+2. Say what to enter and where. Include any required command in a language-labelled code fence indented by three spaces. Mention limits before the action.
+3. Explain how to check the result and undo changes if necessary.

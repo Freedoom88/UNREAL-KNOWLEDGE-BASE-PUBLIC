@@ -54,6 +54,5 @@ export const articles = [
     icon: "terminal",
     published: "2026-12-12",
     updated: "2026-12-12",
-    status: { EN: "Session verified", RU: "Сеанс проверен" },
   },
 ];
