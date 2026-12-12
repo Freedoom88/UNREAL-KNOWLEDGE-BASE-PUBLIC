@@ -6,13 +6,28 @@ If you start Windows PowerShell with the Russian keyboard layout, Ctrl+V may fai
 
 ## Solution
 
-1. Go to the Windows PowerShell window where paste stopped working. If you closed it, click **Start**, type **Windows PowerShell** and open the app. You don’t need administrator rights.
-2. Click the copy button beside the command. In PowerShell, right-click after the `>` sign. If a menu appears, choose **Paste**.
+1. Go to **Start**, type **Windows PowerShell** and open the app without administrator rights. Start it normally without `-NoProfile`. Stop if startup shows errors or your organization manages your settings.
+2. Copy the entire block. In PowerShell, right-click after `>`, choose **Paste** if prompted and press **Enter**. The command saves the **Ctrl+м** binding in your profile and backs up any existing profile file.
 
    ```powershell
-   Set-PSReadLineKeyHandler -Chord 'Ctrl+м' -Function Paste
+   & {
+       $ErrorActionPreference = 'Stop'
+       if ((Get-ExecutionPolicy) -in 'Restricted','AllSigned') { throw 'Profile blocked' }
+       Get-Command PSReadLine\Set-PSReadLineKeyHandler | Out-Null
+       $line = 'Set-PSReadLineKeyHandler -Chord ("Ctrl+" + [char]0x043C) -Function Paste'
+       if (Test-Path -LiteralPath $PROFILE) {
+           $text = [string](Get-Content -LiteralPath $PROFILE -Raw)
+           $null = [scriptblock]::Create($text)
+           if ($text -split '\r?\n' -contains $line) { 'Already added'; return }
+           if ($text -match 'SIG # Begin signature block|Ctrl\+\u043C|0x043C') { throw 'Check profile' }
+           Copy-Item -LiteralPath $PROFILE -Destination "$PROFILE.$([guid]::NewGuid()).bak"
+       } else {
+           [IO.Directory]::CreateDirectory((Split-Path $PROFILE)) | Out-Null
+       }
+       Add-Content -LiteralPath $PROFILE -Value ("`r`n" + $line)
+       'Added'
+   }
    ```
 
-   If the command doesn’t appear, type it manually. For **м** after the plus sign, use **Win+Space** to select Russian and press **V**. Use the English layout for the rest.
-3. Press **Enter**. A new line ending in `>` appears. The command changes what **Ctrl+м** does only until you close this window.
-4. Select the word **sample** here and press **Ctrl+C**. In PowerShell, use **Win+Space** to select Russian and press **Ctrl+V**. If the word appears, paste works. Press **Esc** to clear the line.
+   Wait for `Added` or `Already added`. Stop on errors. Leave Windows security policy unchanged.
+3. Close and reopen PowerShell. Copy the word **sample** with **Ctrl+C**. In PowerShell, select Russian with **Win+Space** and press **Ctrl+V**. You should see “sample”. Press **Esc** to clear the line.

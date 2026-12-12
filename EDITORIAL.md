@@ -1,5 +1,7 @@
 # Обязательный стандарт инструкций
 
+Если проверено постоянное исправление, публикуйте только его. По возможности объедините проверки, резервное копирование и защиту от повторного внесения изменений в один готовый блок. До публикации проверьте сохранение результата после перезапуска приложения и системы на целевой платформе.
+
 Один файл Markdown для GitHub и сайта на каждом языке. Сохраняйте существующие заголовки. Новые формулируйте словами читателя.
 
 1. Заголовок первого уровня.
@@ -9,6 +11,8 @@
 В конце допустима одна короткая ссылка на первоисточник. Решение должно быть понятно без перехода по ссылке. Не добавляйте другие разделы, даже свёрнутые. Диагностика, оборудование, история исследования и правок, неудачные попытки, таблицы, внутренние статусы и непроверенные способы остаются в приватном архиве. Сверьте обе версии и проверьте копирование перед публикацией.
 
 ## Mandatory editorial standard
+
+When a permanent fix is verified, publish only that fix. Where possible, bundle checks, backups and duplicate prevention into one copyable block. Verify persistence after application and system restarts on the target platform before publication.
 
 Use the same Markdown on GitHub and the website for each language. Preserve existing titles. Phrase new ones in the reader’s words.
 

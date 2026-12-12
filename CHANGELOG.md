@@ -2,6 +2,8 @@
 
 ## Unreleased · В разработке
 
+- KB-0001 now saves the Ctrl+V fix in the Windows PowerShell profile so it loads on each normal startup.
+- В KB-0001 исправление Ctrl+V сохраняется в профиле Windows PowerShell и применяется при каждом обычном запуске.
 - Both languages now use one short guide for GitHub and the website with inline commands and limits.
 - На GitHub и сайте используются одинаковые краткие инструкции с командами и ограничениями внутри шагов.
 

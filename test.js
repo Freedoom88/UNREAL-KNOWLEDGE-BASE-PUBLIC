@@ -112,7 +112,7 @@ try {
       await p.click("#empty button");
       await p.locator('.card[href*="UNREAL-KB-0001"]').click();
       await capture(lang + width + "-article");
-      assert.equal(await p.locator(".reading ol > li").count(), 4);
+      assert.equal(await p.locator(".reading ol > li").count(), 3);
       assert(await p.isVisible("ol section button"));
       assert.deepEqual(
         await p.locator("article h2").allTextContents(),
@@ -136,7 +136,11 @@ try {
           await block.locator("code").textContent(),
         );
       }
-      assert((await p.innerText("article")).includes("'Ctrl+м'"));
+      assert.equal(await p.locator("section code").count(), 1);
+      const command = await p.locator("section code").textContent();
+      assert(command.includes("Add-Content -LiteralPath $PROFILE"));
+      assert(command.includes("0x043C"));
+      assert(!command.includes("Set-ExecutionPolicy"));
       await p.locator(".langs a:not([aria-current])").click();
       assert(p.url().includes("UNREAL-KB-0001"));
       await p.click(".back");
