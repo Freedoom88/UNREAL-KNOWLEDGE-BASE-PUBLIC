@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 530 300">
+<defs>
+ <radialGradient id="fade"><stop stop-color="white"/><stop offset="1"/></radialGradient>
+ <mask id="mask"><rect width="530" height="300" fill="url(#fade)"/></mask>
+ <pattern id="grid" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 0L56 28M56 0L0 28" stroke="#52d9ff" opacity=".27" stroke-width=".7"/></pattern>
+ <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#113048"/><stop offset=".55" stop-color="#115573"/><stop offset="1" stop-color="#33dafc"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#056080"/><stop offset=".5" stop-color="#4df5ff"/><stop offset=".51" stop-color="#198cac"/><stop offset="1" stop-color="#073c57"/></linearGradient>
+ <filter id="blur" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="16"/></filter>
+ <g id="plane" stroke="#6deaff" stroke-linejoin="round">
+ <path d="M168 112v7l112 56 112-56v-7" fill="url(#edge)"/>
+ <path d="M168 112l112-56 112 56-112 56z" fill="url(#glass)" fill-opacity=".92"/>
+ <path d="M168 112l112-56 112 56-112 56z" stroke="white" fill="url(#grid)"/>
+ </g>
+ <path id="plus" d="M-5 0H5M0-5V5" stroke="#4cdfff"/>
+</defs>
+<rect width="530" height="300" fill="url(#grid)" mask="url(#mask)"/>
+<path d="M168 62v147M392 62v147M280 23v252M84 154l196 98 196-98" stroke="#51c5e0" opacity=".55" stroke-dasharray="3 5" fill="none"/>
+<ellipse cx="280" cy="170" rx="120" ry="62" fill="#007aa1" opacity=".48" filter="url(#blur)"/>
+<use xlink:href="#plane" y="84" opacity=".5"/><use xlink:href="#plane" y="42" opacity=".78"/><use xlink:href="#plane"/>
+<path d="M248 109l28 1-3 15m11-7 25-13" stroke="white" stroke-width="5" stroke-linejoin="round" fill="none"/>
+<use xlink:href="#plus" x="112" y="112"/><use xlink:href="#plus" x="420" y="70"/><use xlink:href="#plus" x="140" y="210"/><use xlink:href="#plus" x="448" y="196"/>
+</svg>

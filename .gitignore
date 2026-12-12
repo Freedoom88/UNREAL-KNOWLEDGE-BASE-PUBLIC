@@ -1,0 +1,10 @@
+node_modules/
+dist/
+/UNREAL-KB-v0.1.html
+
+.env
+.env.*
+*.pem
+*.key
+
+.vercel/
